@@ -1,0 +1,508 @@
+/* Import shared design system */
+@import "../../index.css";
+
+/* Trading Component Styles */
+.trading-container {
+  padding: var(--space-32);
+  max-width: var(--container-xl);
+  margin: 0 auto;
+}
+
+/* Header */
+.trading-header {
+  margin-bottom: var(--space-32);
+}
+
+.header-content h1 {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+}
+
+.header-content p {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-24);
+}
+
+/* Search Bar */
+.search-bar {
+  position: relative;
+  max-width: 500px;
+}
+
+.search-icon {
+  position: absolute;
+  left: var(--space-16);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-secondary);
+}
+
+.search-bar input {
+  width: 100%;
+  padding: var(--space-16) var(--space-16) var(--space-16) var(--space-32);
+  background: var(--color-surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-family: var(--font-family-base);
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.search-bar input:focus {
+  outline: none;
+  background: var(--color-secondary);
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+/* Crypto Grid */
+.crypto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-24);
+}
+
+.crypto-card {
+  background: var(--color-surface);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+  border: 1px solid var(--color-card-border);
+  transition: all var(--duration-normal) var(--ease-standard);
+  box-shadow: var(--shadow-sm);
+}
+
+.crypto-card:hover {
+  background: var(--color-secondary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.crypto-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-16);
+}
+
+.crypto-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.crypto-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-2xl);
+  color: var(--color-btn-primary-text);
+}
+
+.crypto-icon.large {
+  width: 64px;
+  height: 64px;
+  font-size: var(--font-size-3xl);
+}
+
+.crypto-details h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+
+.crypto-details p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.crypto-trend .trend-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.trend-icon.up {
+  color: var(--color-success);
+}
+
+.trend-icon.down {
+  color: var(--color-error);
+}
+
+.crypto-price {
+  margin: var(--space-24) 0;
+}
+
+.crypto-price h2 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+
+.price-source {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* Trade Actions */
+.crypto-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+}
+
+.trade-btn {
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-base);
+  border: none;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family-base);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.buy-btn {
+  background: linear-gradient(135deg, var(--color-success), var(--color-primary-hover));
+  color: var(--color-btn-primary-text);
+}
+
+.buy-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(var(--color-success-rgb), 0.4);
+}
+
+.sell-btn {
+  background: linear-gradient(135deg, var(--color-error), var(--color-red-500));
+  color: var(--color-btn-primary-text);
+}
+
+.sell-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(var(--color-error-rgb), 0.4);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(var(--color-slate-900-rgb), 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--space-16);
+}
+
+.trade-modal {
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-24);
+  border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+.modal-header h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-base);
+  background: var(--color-secondary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: var(--font-size-2xl);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.close-btn:hover {
+  background: var(--color-secondary-hover);
+}
+
+.close-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.modal-body {
+  padding: var(--space-24);
+}
+
+.crypto-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  background: var(--color-secondary);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-24);
+}
+
+.current-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-16);
+  background: var(--color-secondary);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-24);
+  color: var(--color-text);
+}
+
+.current-price strong {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Trade Form */
+.trade-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.form-group label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.form-group input {
+  padding: var(--space-16);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-family: var(--font-family-base);
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.form-group input:focus {
+  outline: none;
+  background: var(--color-secondary);
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.total-value {
+  padding: var(--space-16);
+  background: var(--color-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  color: var(--color-text);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.trade-info {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  background: rgba(var(--color-teal-500-rgb), 0.1);
+  border: 1px solid rgba(var(--color-teal-500-rgb), 0.3);
+  border-radius: var(--radius-base);
+}
+
+.trade-info p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.confirm-btn {
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  border: none;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-lg);
+  font-family: var(--font-family-base);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+.confirm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.confirm-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.buy-btn-confirm {
+  background: linear-gradient(135deg, var(--color-success), var(--color-primary-hover));
+  color: var(--color-btn-primary-text);
+}
+
+.buy-btn-confirm:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(var(--color-success-rgb), 0.4);
+}
+
+.sell-btn-confirm {
+  background: linear-gradient(135deg, var(--color-error), var(--color-red-500));
+  color: var(--color-btn-primary-text);
+}
+
+.sell-btn-confirm:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(var(--color-error-rgb), 0.4);
+}
+
+.btn-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(var(--color-gray-200-rgb), 0.3);
+  border-top-color: var(--color-btn-primary-text);
+  border-radius: var(--radius-full);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Loading */
+.trading-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: var(--space-16);
+  color: var(--color-text);
+}
+
+/* Responsive - Mobile Portrait */
+@media (max-width: 480px) {
+  .trading-container {
+    padding: var(--space-16);
+  }
+
+  .crypto-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+
+  .header-content h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .header-content p {
+    font-size: var(--font-size-base);
+  }
+
+  .search-bar {
+    max-width: 100%;
+  }
+
+  .crypto-card {
+    padding: var(--space-16);
+  }
+
+  .crypto-actions {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .modal-overlay {
+    padding: var(--space-8);
+  }
+
+  .modal-header {
+    padding: var(--space-16);
+  }
+
+  .modal-body {
+    padding: var(--space-16);
+  }
+
+  .crypto-preview {
+    gap: var(--space-12);
+    padding: var(--space-12);
+  }
+
+  .crypto-icon {
+    width: 40px;
+    height: 40px;
+    font-size: var(--font-size-lg);
+  }
+
+  .crypto-icon.large {
+    width: 48px;
+    height: 48px;
+    font-size: var(--font-size-xl);
+  }
+
+  .crypto-price h2 {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+/* Responsive - Tablet */
+@media (max-width: 768px) {
+  .trading-container {
+    padding: var(--space-20);
+  }
+
+  .crypto-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-20);
+  }
+
+  .header-content h1 {
+    font-size: var(--font-size-3xl);
+  }
+}

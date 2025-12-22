@@ -1,0 +1,11 @@
+# Dependency folders
+/node_modules
+
+# Environment files
+.env
+
+/venv
+
+/models
+
+/__pycache__
