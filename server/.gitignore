@@ -9,3 +9,7 @@
 /models
 
 /__pycache__
+
+price_prediction-old.py
+
+train_model-old.py
